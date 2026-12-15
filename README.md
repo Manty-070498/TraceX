@@ -2,7 +2,7 @@
 
 TraceX reconstructs security incidents from Windows, PowerShell, network and Wazuh events. Analysts can trace events to evidence, review ATT&CK mappings, track cases and export PDF reports. The dashboard runs on http://127.0.0.1:8001/.
 
-[Browse phases 00 to 19 by name and purpose](Phase-Guide.md)
+[![TraceX checks](https://github.com/Manty-070498/TraceX/actions/workflows/checks.yml/badge.svg)](https://github.com/Manty-070498/TraceX/actions/workflows/checks.yml) · [Security checks](#security-checks) · [Browse phases 00 to 19 by name and purpose](Phase-Guide.md)
 
 ## Inside TraceX
 
@@ -111,6 +111,26 @@ The analyst account administers the workspace. Access & audit can enable viewer 
 ## Implementation
 
 React, D3 and Tailwind provide the interface. FastAPI serves the dashboard and API. PostgreSQL stores source records, evidence, correlations, cases and audit entries. Alembic manages schema changes. Tests use synthetic data and SQLite. The live verification scripts separately check PostgreSQL and Docker services.
+
+## Security checks
+
+Each push and pull request runs a release-file check and a dedicated security test step in [GitHub Actions](https://github.com/Manty-070498/TraceX/actions/workflows/checks.yml). The badge above reflects the full workflow.
+
+| Area | What the checks cover |
+| --- | --- |
+| Authentication | Sign-in cooldown, session replacement, logout and browser origin checks |
+| Authorization | Viewer and responder permissions, restricted administrator actions and disabled accounts |
+| Copilot privacy | Credential filtering, mocked cloud requests and deletion of individual conversations |
+| Deployment | Read-only Wazuh log mounts, file-based secrets and Compose configuration |
+| Release contents | Approved file list, excluded paths and selected credential patterns |
+
+### Security review snapshot
+
+- **Local tests** — 56 Python and 7 JavaScript tests passed across the application.
+- **Dependency review** — OSV returned no matching advisories for 36 PyPI and 116 npm package versions at scan time.
+- **Isolated Docker candidate** — 11 configuration checks and 9 selected tests passed. The candidate used a non-root process, a read-only root filesystem, dropped capabilities and loopback-only networking.
+
+The Docker run covered an earlier candidate, before the logout and chat deletion changes. The OSV and Docker results are historical checks outside the CI workflow. [See commands, scope and limitations](SECURITY.md#running-the-security-checks).
 
 ## Release checks
 

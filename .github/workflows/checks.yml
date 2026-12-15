@@ -16,11 +16,15 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
-      - run: python tools/package_release.py --check-tracked
+      - name: Check release files and credential patterns
+        run: python tools/package_release.py --check-tracked
       - run: python -m pip install -r requirements.lock
       - run: python -m pip check
       - run: npm ci --no-fund
-      - run: python -m pytest -q
+      - name: Security regression tests
+        run: python -m pytest -q tests/test_access.py tests/test_hardening.py tests/test_security.py tests/test_copilot.py tests/test_deploy.py
+      - name: Remaining Python tests
+        run: python -m pytest -q --ignore=tests/test_access.py --ignore=tests/test_hardening.py --ignore=tests/test_security.py --ignore=tests/test_copilot.py --ignore=tests/test_deploy.py
       - run: node --test tests/*.test.js
       - run: ./node_modules/.bin/vite build frontend
 
