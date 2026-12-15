@@ -1,0 +1,16 @@
+**
+!backend/
+!backend/**/*.py
+!frontend/
+!frontend/*.jsx
+!frontend/*.js
+!frontend/*.html
+!frontend/*.css
+!migrations/
+!migrations/**/*.py
+!requirements.lock
+!package.json
+!package-lock.json
+!alembic.ini
+.tracex-groq*
+!backend/login.html

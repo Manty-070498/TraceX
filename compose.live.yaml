@@ -1,0 +1,50 @@
+services:
+  app:
+    environment:
+      TRACEX_GROQ_FILE: /run/secrets/groq
+      TRACEX_DEPLOYMENT: phase13
+    secrets:
+      - groq
+  reader:
+    image: tracex-local:phase13
+    pull_policy: never
+    command: ["python","-m","backend.wazuh_live"]
+    init: true
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      TRACEX_DB_HOST: db
+      TRACEX_DB_PORT: "5432"
+      TRACEX_PASSWORD: ${TRACEX_PASSWORD:?missing password}
+      TRACEX_READER_MODE: volume
+      TRACEX_MANAGER: ${TRACEX_MANAGER:?select a manager}
+    group_add:
+      - "${TRACEX_LOG_GID:?missing log group}"
+    volumes:
+      - type: volume
+        source: wazuh_logs
+        target: /var/ossec/logs
+        read_only: true
+        volume:
+          nocopy: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python", "-m", "backend.reader_health"]
+      interval: 20s
+      timeout: 10s
+      retries: 4
+      start_period: 30s
+volumes:
+  wazuh_logs:
+    external: true
+    name: ${TRACEX_LOG_VOLUME:?missing Wazuh log volume}
+secrets:
+  groq:
+    file: ./.tracex-groq

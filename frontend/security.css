@@ -1,0 +1,18 @@
+.sec17{padding:24px 0;overflow-wrap:anywhere}
+.sec17 header,.sec17 article{padding:16px 0}
+.sec17 header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sec17 h1{font-weight:650;font-size:24px}
+.sec17 h2{font-weight:600;font-size:17px;margin:10px 0}
+.sec17 article{padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--edge);margin:14px 0}
+.sec17 :is(p,time){color:var(--muted)}
+.sec17 button{cursor:pointer;padding:8px 12px;background:var(--wash);color:var(--accent);border-radius:8px;margin:10px 12px 0 0}
+.sec17 button:hover{outline:1px solid var(--accent)}
+.sec17 :is(small,strong){color:var(--accent)}
+.sec17 [role=alert]{color:var(--danger)}
+.sec17 code{display:block;user-select:all;margin:12px 0}
+.audit17{display:grid;grid-template-columns:2fr 1fr 3fr 45px;gap:10px;border-bottom:1px solid var(--edge);padding:10px 0;font-size:13px}
+@media(max-width:760px){.audit17{grid-template-columns:1fr 80px}}
+.workspace[data-role=Viewer] .cases form :is(fieldset,header),.workspace[data-role=Viewer] .cases form>header,
+.workspace:not([data-role=Administrator]) .page .logs form,.workspace:not([data-role=Administrator]) .page form.logs{display:none}
+.rail nav button em{margin-left:auto;font-style:normal;color:var(--accent)}
+

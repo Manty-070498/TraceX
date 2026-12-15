@@ -1,0 +1,3 @@
+timestamp,activity,host,account,ip,record_id
+2026-12-15T04:42:00Z,Unusual outbound transfer,LAB-01,alex,198.51.100.8,301
+2026-12-15T10:13:00,Missing timezone example,LAB-01,alex,198.51.100.8,302

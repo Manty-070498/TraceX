@@ -1,0 +1,24 @@
+.cases{padding:24px 0;color:var(--text);overflow-wrap:anywhere}
+.cases header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cases h1{font-size:26px;font-weight:650}
+.cases h2{font-size:17px;font-weight:600;margin:4px 0 16px;color:var(--text)}
+.casegrid{margin-top:20px;display:grid;grid-template-columns:minmax(235px,30%) minmax(0,1fr);gap:18px;align-items:start}
+.casegrid :is(aside,form,article){padding:20px;background:var(--panel);border:1px solid var(--edge);border-radius:14px;min-width:0}
+.cases :is(input,select,textarea,button){background:var(--base);color:var(--text);border:1px solid var(--edge);border-radius:8px;padding:10px;width:100%;margin-top:6px}
+.cases button{cursor:pointer}
+.cases header button{width:auto;background:var(--accent);color:var(--base);font-weight:650;padding:9px 18px}
+.cases :is(button:hover,button[aria-current=true]){border-color:var(--accent)}
+.casegrid aside button{text-align:left;margin-top:12px}
+.casegrid aside button[aria-current=true]{background:var(--wash)}
+.cases strong{display:block;margin:5px 0;color:var(--text)}
+.cases :is(small,summary,[role=status]){color:var(--accent)}
+.cases summary{cursor:pointer}
+.cases [role=alert]{color:var(--danger)}
+.cases fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.cases label:nth-last-child(-n+2){grid-column:1/-1}
+.cases :is(label,span,article,aside){color:var(--muted);font-size:13px}
+.cases article{margin-top:18px}
+.cases article div{border-top:1px solid var(--edge);padding:14px 0}
+.cases p{white-space:pre-wrap;color:var(--text);margin:10px 0}
+@media(max-width:800px){.casegrid,.cases fieldset{grid-template-columns:minmax(0,1fr)}.casegrid aside{max-height:300px;overflow:auto}}
+

@@ -1,0 +1,20 @@
+name: tracex
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tracex
+      POSTGRES_DB: tracex
+      POSTGRES_PASSWORD: ${TRACEX_PASSWORD:?missing password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracex -d tracex"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  data:
